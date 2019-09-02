@@ -11,5 +11,5 @@ public class StorageGetUrlResult {
         self.url = url
     }
 
-    var url: URL
+    public var url: URL
 }
