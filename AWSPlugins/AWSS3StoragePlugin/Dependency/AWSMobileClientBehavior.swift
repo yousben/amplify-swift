@@ -12,4 +12,3 @@ protocol AWSMobileClientBehavior {
     func getCognitoCredentialsProvider() -> AWSCognitoCredentialsProvider
     func getIdentityId() -> AWSTask<NSString>
 }
-
