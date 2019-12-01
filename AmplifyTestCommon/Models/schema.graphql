@@ -7,8 +7,6 @@ type Post @model {
     draft: Boolean
     rating: Float
     comments: [Comment] @connection(name: "PostComment")
-    _version: Int
-    _deleted: Bool
 }
 
 type Comment @model {
