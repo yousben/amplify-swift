@@ -34,6 +34,12 @@ AuthSignUpOperation {
             return
         }
 
+        if let validationError = request.hasError() {
+            dispatch(validationError)
+            finish()
+            return
+        }
+
         authenticationProvider.signUp(request: request) { [weak self] result in
             guard let self = self else { return }
 
