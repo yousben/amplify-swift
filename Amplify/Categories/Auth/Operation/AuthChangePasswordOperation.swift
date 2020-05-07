@@ -9,7 +9,7 @@ import Foundation
 
 public protocol AuthChangePasswordOperation: AmplifyOperation<AuthChangePasswordRequest,
     Void,
-    AuthChangePasswordResult,
+    Void,
 AmplifyAuthError> {}
 
 public extension HubPayload.EventName.Auth {
