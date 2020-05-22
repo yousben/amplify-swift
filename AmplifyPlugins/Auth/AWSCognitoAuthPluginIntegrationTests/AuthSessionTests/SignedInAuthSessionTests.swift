@@ -23,10 +23,27 @@ class SignedInAuthSessionTests: AWSAuthBaseTest {
     }
 
     func testSuccessfulSessionFetch() {
-        let authSessionExpectation = expectation(description: "Received event result from fetchAuth")
-        _ = Amplify.Auth.fetchAuthSession { _ in
-            authSessionExpectation.fulfill()
+        let username = "integTest\(UUID().uuidString)"
+        let password = "P123@\(UUID().uuidString)"
+        let signInExpectation = expectation(description: "SignIn operation should complete")
+        AuthSignInHelper.registerAndSignInUser(username: username, password: password) { didSucceed, error in
+            signInExpectation.fulfill()
+            XCTAssertTrue(didSucceed, "SignIn operation failed - \(String(describing: error))")
         }
-        wait(for: [authSessionExpectation], timeout: 500)
+        wait(for: [signInExpectation], timeout: networkTimeout)
+
+        let authSessionExpectation = expectation(description: "Received event result from fetchAuth")
+        _ = Amplify.Auth.fetchAuthSession { result in
+            defer {
+                authSessionExpectation.fulfill()
+            }
+            switch result {
+            case .success(let session):
+                XCTAssertTrue(session.isSignedIn, "Session state should be signed In")
+            case .failure(let error):
+                XCTFail("Should not receive error \(error)")
+            }
+        }
+        wait(for: [authSessionExpectation], timeout: networkTimeout)
     }
 }
