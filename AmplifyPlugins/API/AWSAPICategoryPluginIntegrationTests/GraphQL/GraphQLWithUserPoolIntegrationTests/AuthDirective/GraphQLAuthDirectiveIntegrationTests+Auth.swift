@@ -8,7 +8,6 @@
 import XCTest
 import AWSPluginsCore
 import AWSAPICategoryPlugin
-import AWSMobileClient
 
 @testable import Amplify
 @testable import AWSAPICategoryPluginTestCommon
