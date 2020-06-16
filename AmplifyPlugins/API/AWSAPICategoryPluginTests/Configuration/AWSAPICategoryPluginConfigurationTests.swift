@@ -7,14 +7,26 @@
 
 import XCTest
 
-class AWSAPICategoryPluginConfigurationTests: XCTestCase {
-    // TODO: Fix incomplete implementation
+@testable import Amplify
+@testable import AWSAPICategoryPlugin
 
-    //    func testConfigureSuccess() throws {
-    //        XCTFail("Not yet implemented.")
-    //    }
-    //
-    //    func testConfigureThrowsErrorForMissingX() throws {
-    //        XCTFail("Not yet implemented.")
-    //    }
+class AWSAPICategoryPluginConfigurationTests: XCTestCase {
+
+    func testThrowsOnMissingConfig() throws {
+        let plugin = AWSAPIPlugin()
+        try Amplify.add(plugin: plugin)
+
+        let categoryConfig = APICategoryConfiguration(plugins: ["NonExistentPlugin": true])
+        let amplifyConfig = AmplifyConfiguration(api: categoryConfig)
+        do {
+            try Amplify.configure(amplifyConfig)
+            XCTFail("Should have thrown a pluginConfigurationError if not supplied with a plugin-specific config.")
+        } catch {
+            guard case PluginError.pluginConfigurationError = error else {
+                XCTFail("Should have thrown a pluginConfigurationError if not supplied with a plugin-specific config.")
+                return
+            }
+        }
+    }
+
 }
