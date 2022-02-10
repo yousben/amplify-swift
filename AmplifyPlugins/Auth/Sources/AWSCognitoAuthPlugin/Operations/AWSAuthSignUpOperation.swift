@@ -71,9 +71,17 @@ public class AWSAuthSignUpOperation: AmplifySignUpOperation, AuthSignUpOperation
             }
 
             switch authNState {
-            case .signingUp:
+            case .signingUp(_ , let signUpState):
                 self.cancelListener(token)
-                self.dispatch(result: .success(AuthSignUpResult(.confirmUser())))
+
+                switch signUpState {
+                case .signingUpInitiated:
+                    self.dispatch(result: .success(AuthSignUpResult(.confirmUser())))
+                case .error(let error):
+                    self.dispatch(message: "Failed while signing up", error: error)
+                default:
+                    self.dispatch(message: "Failed while signing up", error: .invalidState(message: "\(signUpState.type)"))
+                }
             case .error(_, let error):
                 self.cancelListener(token)
                 self.dispatch(message: "failed while signing up", error: .service(error: error))
