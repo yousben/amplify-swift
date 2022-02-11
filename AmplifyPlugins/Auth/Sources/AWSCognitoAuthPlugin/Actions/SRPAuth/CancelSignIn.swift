@@ -9,7 +9,7 @@ import Amplify
 import Foundation
 
 struct CancelSignIn: Action {
-    let identifier = "RevertAuthenticationState"
+    let identifier = "CancelSignIn"
     
     func execute(withDispatcher dispatcher: EventDispatcher,
                  environment: Environment) {
