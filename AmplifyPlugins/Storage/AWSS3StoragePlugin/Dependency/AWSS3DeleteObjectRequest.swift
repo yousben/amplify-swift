@@ -7,11 +7,11 @@
 
 import Foundation
 
-public struct AWSS3DeleteObjectRequest {
-    public let bucket: String
-    public let key: String
-
-    public init(bucket: String, key: String) {
+struct AWSS3DeleteObjectRequest {
+    let bucket: String
+    let key: String
+    
+    init(bucket: String, key: String) {
         self.bucket = bucket
         self.key = key
     }
