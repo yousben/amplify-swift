@@ -9,31 +9,31 @@ import AWSPinpoint
 import Foundation
 
 extension AWSPinpointAdapter: AWSPinpointTargetingClientBehavior {
-    func currentEndpointProfile() -> AWSPinpointEndpointProfile {
+    func currentEndpointProfile() -> PinpointEndpointProfile {
         pinpoint.targetingClient.currentEndpointProfile()
     }
 
-    func updateEndpointProfile() -> AWSTask<AnyObject> {
-        pinpoint.targetingClient.updateEndpointProfile()
+    func updateEndpointProfile() async throws {
+        try await pinpoint.targetingClient.updateEndpointProfile()
     }
 
-    func update(_ endpointProfile: AWSPinpointEndpointProfile) -> AWSTask<AnyObject> {
-        pinpoint.targetingClient.update(endpointProfile)
+    func update(_ endpointProfile: PinpointEndpointProfile) async throws {
+        try await pinpoint.targetingClient.update(endpointProfile)
     }
 
-    func addAttribute(_ theValue: [Any], forKey theKey: String) {
-        pinpoint.targetingClient.addAttribute(theValue, forKey: theKey)
+    func addAttributes(_ attributes: [Any], forKey key: String) {
+        pinpoint.targetingClient.addAttributes(attributes, forKey: key)
     }
 
-    func removeAttribute(forKey theKey: String) {
-        pinpoint.targetingClient.removeAttribute(forKey: theKey)
+    func removeAttributes(forKey key: String) {
+       pinpoint.targetingClient.removeAttributes(forKey: key)
     }
 
-    func addMetric(_ theValue: NSNumber, forKey theKey: String) {
-        pinpoint.targetingClient.addMetric(theValue, forKey: theKey)
+    func addMetric(_ metric: Float, forKey key: String) {
+        pinpoint.targetingClient.addMetric(metric, forKey: key)
     }
 
-    func removeMetric(forKey theKey: String) {
-        pinpoint.targetingClient.removeMetric(forKey: theKey)
+    func removeMetric(forKey key: String) {
+        pinpoint.targetingClient.removeMetric(forKey: key)
     }
 }
