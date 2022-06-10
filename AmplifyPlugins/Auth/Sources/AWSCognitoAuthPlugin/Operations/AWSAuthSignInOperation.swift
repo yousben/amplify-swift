@@ -102,7 +102,13 @@ public class AWSAuthSignInOperation: AmplifySignInOperation,
 
                     self.cancelToken(token)
                     self.finish()
-                }
+                } else if case .resolvingSMSChallenge(let challengeState) = signInState,
+                         case .waitingForAnswer(let challenge) = challengeState {
+                   let delivery = challenge.codeDeliveryDetails
+                   self.dispatch(.init(nextStep: .confirmSignInWithSMSMFACode(delivery, nil)))
+                   self.cancelToken(token)
+                   self.finish()
+               }
             default:
                 break
             }
@@ -117,7 +123,7 @@ public class AWSAuthSignInOperation: AmplifySignInOperation,
             }
 
             switch $0 {
-            case .idle:
+            case .success:
                 self.dispatch(AuthSignInResult(nextStep: .done))
                 self.cancelCredentialStoreToken(token)
                 self.finish()
