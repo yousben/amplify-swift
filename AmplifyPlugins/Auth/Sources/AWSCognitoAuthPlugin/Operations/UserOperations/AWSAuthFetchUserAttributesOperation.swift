@@ -66,19 +66,18 @@ AuthError>, AuthFetchUserAttributeOperation {
     
     func getUserAttributes(with accessToken: String) async {
         
-        let userPoolService: CognitoUserPoolBehavior?
         do {
-            userPoolService = try userPoolFactory()
-            
+            let userPoolService = try userPoolFactory()
+
             let input = GetUserInput(accessToken: accessToken)
             
-            let result = try await userPoolService?.getUser(input: input)
+            let result = try await userPoolService.getUser(input: input)
             
             if self.isCancelled {
                 return
             }
             
-            guard let attributes = result?.userAttributes else {
+            guard let attributes = result.userAttributes else {
                 let authError = AuthError.service("Unable to get Auth code delivery details",
                                                   AmplifyErrorMessages.shouldNotHappenReportBugToAWS(),
                                                   nil)
