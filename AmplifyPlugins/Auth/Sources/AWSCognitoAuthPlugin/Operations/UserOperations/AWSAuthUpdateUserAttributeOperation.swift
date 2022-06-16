@@ -67,45 +67,13 @@ AuthError>, AuthUpdateUserAttributeOperation {
     func updateAttribute(with accessToken: String) async {
         
         do {
-            let userPoolService = try userPoolFactory()
-            
-            let attributeList = [request.userAttribute]
-            
             let clientMetaData = (request.options.pluginOptions as? AWSUpdateUserAttributeOptions)?.metadata ?? [:]
-            let input = UpdateUserAttributesInput(accessToken: accessToken,
-                                                  clientMetadata: clientMetaData,
-                                                  userAttributes: attributeList.map({ $0.sdkClientAttributeType() }))
             
-            let result = try await userPoolService.updateUserAttributes(input: input)
-            
-            if self.isCancelled {
-                return
-            }
-            
-            guard let codeDeliveryDetailsList = result.codeDeliveryDetailsList else {
-                let authError = AuthError.service("Unable to get Auth code delivery details",
-                                                  AmplifyErrorMessages.shouldNotHappenReportBugToAWS(),
-                                                  nil)
-                self.dispatch(authError)
-                return
-            }
-            
-            var finalResult = [AuthUserAttributeKey: AuthUpdateAttributeResult]()
-            for item in codeDeliveryDetailsList {
-                if let attribute = item.attributeName {
-                    let authCodeDeliveryDetails = item.toAuthCodeDeliveryDetails()
-                    let nextStep = AuthUpdateAttributeStep.confirmAttributeWithCode(authCodeDeliveryDetails, nil)
-                    let updateAttributeResult = AuthUpdateAttributeResult(isUpdated: false,
-                                                                          nextStep: nextStep)
-                    finalResult[AuthUserAttributeKey(rawValue: attribute)] = updateAttributeResult
-                }
-            }
-            
-            // Check if all items are added to the dictionary
-            for item in attributeList where finalResult[item.key] == nil {
-                let updateAttributeResult = AuthUpdateAttributeResult(isUpdated: true, nextStep: .done)
-                finalResult[item.key] = updateAttributeResult
-            }
+            let finalResult = try await UpdateAttributesOperationHelper.update(
+                attributes: [request.userAttribute],
+                accessToken: accessToken,
+                userPoolFactory: userPoolFactory,
+                clientMetaData: clientMetaData)
             
             guard let dispatchResult = finalResult[request.userAttribute.key] else {
                 let authError = AuthError.service("Attribute to be updated does not exist in the result",
@@ -119,6 +87,9 @@ AuthError>, AuthUpdateUserAttributeOperation {
         }
         catch let error as UpdateUserAttributesOutputError {
             self.dispatch(error.authError)
+        }
+        catch let error as AuthError {
+            self.dispatch(error)
         }
         catch let error {
             let error = AuthError.configuration(
