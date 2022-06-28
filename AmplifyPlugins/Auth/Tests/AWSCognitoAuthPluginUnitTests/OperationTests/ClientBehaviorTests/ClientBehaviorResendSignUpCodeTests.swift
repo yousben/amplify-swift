@@ -15,6 +15,15 @@ import AWSCognitoIdentityProvider
 
 class ClientBehaviorResendSignUpCodeTests : AWSCognitoAuthClientBehaviorTests {
     
+    override func setUp() {
+        super.setUp()
+        mockIdentityProvider = MockIdentityProvider(
+            mockResendConfirmationCodeOutputResponse: { _ in
+                ResendConfirmationCodeOutputResponse(codeDeliveryDetails: .init())
+            }
+        )
+    }
+    
     /// Test resendSignUpCode operation can be invoked
     ///
     /// - Given: Given a configured auth plugin
