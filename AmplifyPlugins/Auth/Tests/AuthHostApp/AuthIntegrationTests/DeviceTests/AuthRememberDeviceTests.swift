@@ -97,9 +97,9 @@ class AuthRememberDeviceTests: AWSAuthBaseTest {
     
     /// Calling cancel in rememberDevice operation should cancel
     ///
-    /// - Given: A valid username
+    /// - Given: A valid user session
     /// - When:
-    ///    - I invoke rememberDevice with the username and then call cancel
+    ///    - I invoke rememberDevice and then call cancel
     /// - Then:
     ///    - I should not get any result back
     ///

@@ -26,7 +26,7 @@ public class AWSAuthRememberDeviceOperation: AmplifyOperation<AuthRememberDevice
         self.userPoolFactory = userPoolFactory
         self.fetchAuthSessionHelper = FetchAuthSessionOperationHelper()
         super.init(categoryType: .auth,
-                   eventName: HubPayload.EventName.Auth.fetchDevicesAPI,
+                   eventName: HubPayload.EventName.Auth.rememberDeviceAPI,
                    request: request,
                    resultListener: resultListener)
     }
