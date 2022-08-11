@@ -36,3 +36,7 @@ class TestConfigHelper {
         return try Data(contentsOf: url)
     }
 }
+
+class TestCommonConstants {
+    static let networkTimeout = TimeInterval(10)
+}
