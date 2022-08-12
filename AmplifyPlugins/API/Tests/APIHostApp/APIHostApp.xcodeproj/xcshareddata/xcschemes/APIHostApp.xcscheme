@@ -28,16 +28,6 @@
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
       shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "39E0F2A028A43FB100939D9F"
-               BuildableName = "AWSAPIPluginGraphQLUserPoolTests.xctest"
-               BlueprintName = "AWSAPIPluginGraphQLUserPoolTests"
-               ReferencedContainer = "container:APIHostApp.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
