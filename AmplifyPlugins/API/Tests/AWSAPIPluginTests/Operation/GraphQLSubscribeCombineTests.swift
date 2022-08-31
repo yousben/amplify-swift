@@ -68,7 +68,7 @@ class GraphQLSubscribeCombineTests: OperationTestBase {
     }
     
     func testHappyPath() async throws {
-        await receivedCompletionSuccess.setShouldTrigger(false) // TODO: should be true, fix with throw sequence implementation
+        await receivedCompletionSuccess.setShouldTrigger(true)
         await receivedCompletionFailure.setShouldTrigger(false)
         await receivedStateValueConnecting.setShouldTrigger(true)
         await receivedStateValueConnected.setShouldTrigger(true)
@@ -92,7 +92,7 @@ class GraphQLSubscribeCombineTests: OperationTestBase {
     }
 
     func testConnectionWithNoData() async throws {
-        await receivedCompletionSuccess.setShouldTrigger(false) // TODO: should be true, fix with throw sequence implementation
+        await receivedCompletionSuccess.setShouldTrigger(true)
         await receivedCompletionFailure.setShouldTrigger(false)
         await receivedStateValueConnecting.setShouldTrigger(true)
         await receivedStateValueConnected.setShouldTrigger(true)
@@ -113,7 +113,7 @@ class GraphQLSubscribeCombineTests: OperationTestBase {
 
     func testConnectionError() async throws {
         await receivedCompletionSuccess.setShouldTrigger(false)
-        await receivedCompletionFailure.setShouldTrigger(false) // TODO: should be true, fix with throw sequence implementation
+        await receivedCompletionFailure.setShouldTrigger(true)
         await receivedStateValueConnecting.setShouldTrigger(true)
         await receivedStateValueConnected.setShouldTrigger(false)
         await receivedStateValueDisconnected.setShouldTrigger(false)
@@ -132,7 +132,7 @@ class GraphQLSubscribeCombineTests: OperationTestBase {
 
     func testDecodingError() async throws {
         let testData = #"{"data": {"foo": true}, "errors": []}"# .data(using: .utf8)!
-        await receivedCompletionSuccess.setShouldTrigger(false) // TODO: should be true, fix with throw sequence implementation
+        await receivedCompletionSuccess.setShouldTrigger(true)
         await receivedCompletionFailure.setShouldTrigger(false)
         await receivedStateValueConnecting.setShouldTrigger(true)
         await receivedStateValueConnected.setShouldTrigger(true)
@@ -155,7 +155,7 @@ class GraphQLSubscribeCombineTests: OperationTestBase {
     func testMultipleSuccessValues() async throws {
         let testJSON: JSONValue = ["foo": true]
         let testData = #"{"data": {"foo": true}}"# .data(using: .utf8)!
-        await receivedCompletionSuccess.setShouldTrigger(false) // TODO: should be true, fix with throw sequence implementation
+        await receivedCompletionSuccess.setShouldTrigger(true)
         await receivedCompletionFailure.setShouldTrigger(false)
         await receivedStateValueConnecting.setShouldTrigger(true)
         await receivedStateValueConnected.setShouldTrigger(true)
@@ -180,7 +180,7 @@ class GraphQLSubscribeCombineTests: OperationTestBase {
     func testMixedSuccessAndErrorValues() async throws {
         let successfulTestData = #"{"data": {"foo": true}}"# .data(using: .utf8)!
         let invalidTestData = #"{"data": {"foo": true}, "errors": []}"# .data(using: .utf8)!
-        await receivedCompletionSuccess.setShouldTrigger(false) // TODO: should be true, fix with throw sequence implementation
+        await receivedCompletionSuccess.setShouldTrigger(true)
         await receivedCompletionFailure.setShouldTrigger(false)
         await receivedStateValueConnecting.setShouldTrigger(true)
         await receivedStateValueConnected.setShouldTrigger(true)
@@ -243,7 +243,7 @@ class GraphQLSubscribeCombineTests: OperationTestBase {
             variables: nil,
             responseType: JSONValue.self
         )
-        let subscription = try await apiPlugin.subscribe(request: request).inProcess
+        let subscription = apiPlugin.subscribe(request: request)
         sink = Amplify.Publisher.create(subscription).sink { completion in
             switch completion {
             case .failure:
