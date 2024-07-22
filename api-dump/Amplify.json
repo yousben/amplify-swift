@@ -140376,6 +140376,52 @@
               },
               {
                 "kind": "Var",
+                "name": "subpathStrategy",
+                "printedName": "subpathStrategy",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SubpathStrategy",
+                    "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy",
+                    "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:7Amplify18StorageListRequestV7OptionsV15subpathStrategyAE07SubpathG0Ovp",
+                "mangledName": "$s7Amplify18StorageListRequestV7OptionsV15subpathStrategyAE07SubpathG0Ovp",
+                "moduleName": "Amplify",
+                "declAttributes": [
+                  "HasStorage"
+                ],
+                "isLet": true,
+                "hasStorage": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SubpathStrategy",
+                        "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy",
+                        "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:7Amplify18StorageListRequestV7OptionsV15subpathStrategyAE07SubpathG0Ovg",
+                    "mangledName": "$s7Amplify18StorageListRequestV7OptionsV15subpathStrategyAE07SubpathG0Ovg",
+                    "moduleName": "Amplify",
+                    "implicit": true,
+                    "declAttributes": [
+                      "Transparent"
+                    ],
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
                 "name": "pageSize",
                 "printedName": "pageSize",
                 "children": [
@@ -140545,7 +140591,7 @@
               {
                 "kind": "Constructor",
                 "name": "init",
-                "printedName": "init(accessLevel:targetIdentityId:path:pageSize:nextToken:pluginOptions:)",
+                "printedName": "init(accessLevel:targetIdentityId:path:subpathStrategy:pageSize:nextToken:pluginOptions:)",
                 "children": [
                   {
                     "kind": "TypeNominal",
@@ -140592,6 +140638,13 @@
                   },
                   {
                     "kind": "TypeNominal",
+                    "name": "SubpathStrategy",
+                    "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy",
+                    "hasDefaultArg": true,
+                    "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO"
+                  },
+                  {
+                    "kind": "TypeNominal",
                     "name": "UInt",
                     "printedName": "Swift.UInt",
                     "hasDefaultArg": true,
@@ -140628,10 +140681,170 @@
                   }
                 ],
                 "declKind": "Constructor",
-                "usr": "s:7Amplify18StorageListRequestV7OptionsV11accessLevel16targetIdentityId4path8pageSize9nextToken06pluginE0AeA0b6AccessG0O_SSSgANSuANypSgtcfc",
-                "mangledName": "$s7Amplify18StorageListRequestV7OptionsV11accessLevel16targetIdentityId4path8pageSize9nextToken06pluginE0AeA0b6AccessG0O_SSSgANSuANypSgtcfc",
+                "usr": "s:7Amplify18StorageListRequestV7OptionsV11accessLevel16targetIdentityId4path15subpathStrategy8pageSize9nextToken06pluginE0AeA0b6AccessG0O_SSSgAoE07SubpathM0OSuAOypSgtcfc",
+                "mangledName": "$s7Amplify18StorageListRequestV7OptionsV11accessLevel16targetIdentityId4path15subpathStrategy8pageSize9nextToken06pluginE0AeA0b6AccessG0O_SSSgAoE07SubpathM0OSuAOypSgtcfc",
                 "moduleName": "Amplify",
                 "init_kind": "Designated"
+              },
+              {
+                "kind": "TypeDecl",
+                "name": "SubpathStrategy",
+                "printedName": "SubpathStrategy",
+                "children": [
+                  {
+                    "kind": "Var",
+                    "name": "include",
+                    "printedName": "include",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(Amplify.StorageListRequest.Options.SubpathStrategy.Type) -> Amplify.StorageListRequest.Options.SubpathStrategy",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SubpathStrategy",
+                            "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy",
+                            "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Paren",
+                            "printedName": "(Amplify.StorageListRequest.Options.SubpathStrategy.Type)",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Metatype",
+                                "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy.Type",
+                                "children": [
+                                  {
+                                    "kind": "TypeNominal",
+                                    "name": "SubpathStrategy",
+                                    "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy",
+                                    "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "declKind": "EnumElement",
+                    "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO7includeyA2GmF",
+                    "mangledName": "$s7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO7includeyA2GmF",
+                    "moduleName": "Amplify"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "exclude",
+                    "printedName": "exclude",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(Amplify.StorageListRequest.Options.SubpathStrategy.Type) -> (Swift.String) -> Amplify.StorageListRequest.Options.SubpathStrategy",
+                        "children": [
+                          {
+                            "kind": "TypeFunc",
+                            "name": "Function",
+                            "printedName": "(Swift.String) -> Amplify.StorageListRequest.Options.SubpathStrategy",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "SubpathStrategy",
+                                "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy",
+                                "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO"
+                              },
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Tuple",
+                                "printedName": "(delimitedBy: Swift.String)",
+                                "children": [
+                                  {
+                                    "kind": "TypeNominal",
+                                    "name": "String",
+                                    "printedName": "Swift.String",
+                                    "usr": "s:SS"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Paren",
+                            "printedName": "(Amplify.StorageListRequest.Options.SubpathStrategy.Type)",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Metatype",
+                                "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy.Type",
+                                "children": [
+                                  {
+                                    "kind": "TypeNominal",
+                                    "name": "SubpathStrategy",
+                                    "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy",
+                                    "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "declKind": "EnumElement",
+                    "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO7excludeyAGSS_tcAGmF",
+                    "mangledName": "$s7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO7excludeyAGSS_tcAGmF",
+                    "moduleName": "Amplify"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "exclude",
+                    "printedName": "exclude",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SubpathStrategy",
+                        "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy",
+                        "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO7excludeAGvpZ",
+                    "mangledName": "$s7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO7excludeAGvpZ",
+                    "moduleName": "Amplify",
+                    "static": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "SubpathStrategy",
+                            "printedName": "Amplify.StorageListRequest.Options.SubpathStrategy",
+                            "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO7excludeAGvgZ",
+                        "mangledName": "$s7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO7excludeAGvgZ",
+                        "moduleName": "Amplify",
+                        "static": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Enum",
+                "usr": "s:7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO",
+                "mangledName": "$s7Amplify18StorageListRequestV7OptionsV15SubpathStrategyO",
+                "moduleName": "Amplify",
+                "isFromExtension": true,
+                "isEnumExhaustive": true
               }
             ],
             "declKind": "Struct",
@@ -143086,7 +143299,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(items:nextToken:)",
+            "printedName": "init(items:excludedSubpaths:nextToken:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -143110,6 +143323,21 @@
               },
               {
                 "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
                 "name": "Optional",
                 "printedName": "Swift.String?",
                 "children": [
@@ -143125,8 +143353,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:7Amplify17StorageListResultV5items9nextTokenACSayAC4ItemVG_SSSgtcfc",
-            "mangledName": "$s7Amplify17StorageListResultV5items9nextTokenACSayAC4ItemVG_SSSgtcfc",
+            "usr": "s:7Amplify17StorageListResultV5items16excludedSubpaths9nextTokenACSayAC4ItemVG_SaySSGSSSgtcfc",
+            "mangledName": "$s7Amplify17StorageListResultV5items16excludedSubpaths9nextTokenACSayAC4ItemVG_SaySSGSSSgtcfc",
             "moduleName": "Amplify",
             "init_kind": "Designated"
           },
@@ -143217,6 +143445,102 @@
                 "declKind": "Accessor",
                 "usr": "s:7Amplify17StorageListResultV5itemsSayAC4ItemVGvs",
                 "mangledName": "$s7Amplify17StorageListResultV5itemsSayAC4ItemVGvs",
+                "moduleName": "Amplify",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "set"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "excludedSubpaths",
+            "printedName": "excludedSubpaths",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7Amplify17StorageListResultV16excludedSubpathsSaySSGvp",
+            "mangledName": "$s7Amplify17StorageListResultV16excludedSubpathsSaySSGvp",
+            "moduleName": "Amplify",
+            "declAttributes": [
+              "HasStorage"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.String]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7Amplify17StorageListResultV16excludedSubpathsSaySSGvg",
+                "mangledName": "$s7Amplify17StorageListResultV16excludedSubpathsSaySSGvg",
+                "moduleName": "Amplify",
+                "implicit": true,
+                "declAttributes": [
+                  "Transparent"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.String]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7Amplify17StorageListResultV16excludedSubpathsSaySSGvs",
+                "mangledName": "$s7Amplify17StorageListResultV16excludedSubpathsSaySSGvs",
                 "moduleName": "Amplify",
                 "implicit": true,
                 "declAttributes": [
@@ -179349,7 +179673,7 @@
       "-module",
       "Amplify",
       "-o",
-      "\/var\/folders\/xz\/lz5thm6s3vb1vdkk77vmkgbr0000gn\/T\/tmp.bR6aszViJ0\/Amplify.json",
+      "\/var\/folders\/6g\/_ypptv3n2fs80_zc0xz8p1d40000gn\/T\/tmp.7CiwnKzqhh\/Amplify.json",
       "-I",
       ".build\/debug",
       "-sdk-version",
