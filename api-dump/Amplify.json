@@ -54780,33 +54780,6 @@
         "children": [
           {
             "kind": "Function",
-            "name": "attributeExists",
-            "printedName": "attributeExists(_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "QueryPredicateOperation",
-                "printedName": "Amplify.QueryPredicateOperation",
-                "usr": "s:7Amplify23QueryPredicateOperationC"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7Amplify19QueryFieldOperationP15attributeExistsyAA0b9PredicateD0CSbF",
-            "mangledName": "$s7Amplify19QueryFieldOperationP15attributeExistsyAA0b9PredicateD0CSbF",
-            "moduleName": "Amplify",
-            "genericSig": "<Self where Self : Amplify.QueryFieldOperation>",
-            "protocolReq": true,
-            "reqNewWitnessTableEntry": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "beginsWith",
             "printedName": "beginsWith(_:)",
             "children": [
@@ -55520,30 +55493,6 @@
                 "accessorKind": "get"
               }
             ]
-          },
-          {
-            "kind": "Function",
-            "name": "attributeExists",
-            "printedName": "attributeExists(_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "QueryPredicateOperation",
-                "printedName": "Amplify.QueryPredicateOperation",
-                "usr": "s:7Amplify23QueryPredicateOperationC"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:7Amplify10QueryFieldV15attributeExistsyAA0B18PredicateOperationCSbF",
-            "mangledName": "$s7Amplify10QueryFieldV15attributeExistsyAA0B18PredicateOperationCSbF",
-            "moduleName": "Amplify",
-            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -56842,71 +56791,6 @@
             "moduleName": "Amplify"
           },
           {
-            "kind": "Var",
-            "name": "attributeExists",
-            "printedName": "attributeExists",
-            "children": [
-              {
-                "kind": "TypeFunc",
-                "name": "Function",
-                "printedName": "(Amplify.QueryOperator.Type) -> (Swift.Bool) -> Amplify.QueryOperator",
-                "children": [
-                  {
-                    "kind": "TypeFunc",
-                    "name": "Function",
-                    "printedName": "(Swift.Bool) -> Amplify.QueryOperator",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "QueryOperator",
-                        "printedName": "Amplify.QueryOperator",
-                        "usr": "s:7Amplify13QueryOperatorO"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Paren",
-                        "printedName": "(Swift.Bool)",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Bool",
-                            "printedName": "Swift.Bool",
-                            "usr": "s:Sb"
-                          }
-                        ],
-                        "usr": "s:Sb"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Paren",
-                    "printedName": "(Amplify.QueryOperator.Type)",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Metatype",
-                        "printedName": "Amplify.QueryOperator.Type",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "QueryOperator",
-                            "printedName": "Amplify.QueryOperator",
-                            "usr": "s:7Amplify13QueryOperatorO"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "declKind": "EnumElement",
-            "usr": "s:7Amplify13QueryOperatorO15attributeExistsyACSbcACmF",
-            "mangledName": "$s7Amplify13QueryOperatorO15attributeExistsyACSbcACmF",
-            "moduleName": "Amplify"
-          },
-          {
             "kind": "Function",
             "name": "evaluate",
             "printedName": "evaluate(target:)",
@@ -56919,21 +56803,13 @@
               },
               {
                 "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Any?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ProtocolComposition",
-                    "printedName": "Any"
-                  }
-                ],
-                "usr": "s:Sq"
+                "name": "ProtocolComposition",
+                "printedName": "Any"
               }
             ],
             "declKind": "Func",
-            "usr": "s:7Amplify13QueryOperatorO8evaluate6targetSbypSg_tF",
-            "mangledName": "$s7Amplify13QueryOperatorO8evaluate6targetSbypSg_tF",
+            "usr": "s:7Amplify13QueryOperatorO8evaluate6targetSbyp_tF",
+            "mangledName": "$s7Amplify13QueryOperatorO8evaluate6targetSbyp_tF",
             "moduleName": "Amplify",
             "funcSelfKind": "NonMutating"
           },
@@ -178138,32 +178014,6 @@
         "children": [
           {
             "kind": "Function",
-            "name": "attributeExists",
-            "printedName": "attributeExists(_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "QueryPredicateOperation",
-                "printedName": "Amplify.QueryPredicateOperation",
-                "usr": "s:7Amplify23QueryPredicateOperationC"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:s9CodingKeyP7AmplifyAC05ModelB0RzrlE15attributeExistsyAC23QueryPredicateOperationCSbF",
-            "mangledName": "$ss9CodingKeyP7AmplifyAC05ModelB0RzrlE15attributeExistsyAC23QueryPredicateOperationCSbF",
-            "moduleName": "Amplify",
-            "genericSig": "<Self where Self : Amplify.ModelKey>",
-            "isFromExtension": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
             "name": "beginsWith",
             "printedName": "beginsWith(_:)",
             "children": [
@@ -179885,7 +179735,7 @@
       "-module",
       "Amplify",
       "-o",
-      "\/var\/folders\/hn\/5bx1f4_d4ds5vhwhkxc7vdcr0000gn\/T\/tmp.jtGiCRkKv8\/Amplify.json",
+      "\/var\/folders\/hn\/5bx1f4_d4ds5vhwhkxc7vdcr0000gn\/T\/tmp.nAGRifhwH6\/Amplify.json",
       "-I",
       ".build\/debug",
       "-sdk-version",
